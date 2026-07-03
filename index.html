@@ -377,6 +377,7 @@
   </div>
 
   <script>
+    const ARETE_KEY = "ARETE_DEMO_KEY_123";
     let selectedPlatform = 'Google';
 
     function selectPlatform(btn, platform) {
@@ -406,7 +407,7 @@
       try {
         await fetch('https://n8n.srv1276802.hstgr.cloud/webhook/review', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-arete-key': ARETE_KEY },
           body: JSON.stringify({
             customer_name: name,
             rating: parseInt(ratingEl.value),
